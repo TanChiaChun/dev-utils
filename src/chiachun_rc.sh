@@ -60,16 +60,6 @@ source_git_hooks_ci() {
   fi
 }
 
-source_py_sh() {
-  if [[ ! -f "$HOME/repo/helper-codes/git-hooks/src/py.sh" ]]; then
-    echo "$HOME/repo/helper-codes/git-hooks/src/py.sh not found"
-    return 1
-  fi
-
-  # shellcheck source=/dev/null
-  source "$HOME/repo/helper-codes/git-hooks/src/py.sh"
-}
-
 update_path() {
   if command -v brew >/dev/null 2>&1; then # Check if Homebrew installed
     PATH="$PATH:$(brew --prefix python)/libexec/bin"
@@ -78,9 +68,6 @@ update_path() {
 }
 
 main() {
-  if ! source_py_sh; then
-    return 1
-  fi
   update_path
   PS1='\s-\v \w\$ ' # Update Bash prompt
 
