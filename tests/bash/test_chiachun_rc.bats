@@ -9,9 +9,8 @@ setup() {
 }
 
 @test "source_git_hooks_ci_not_sourced()" {
-  cd "$BATS_TMPDIR"
+  cd "$BATS_TMPDIR" || return 1
   run source_git_hooks_ci
-  cd "$OLDPWD"
   [ "$status" -eq 0 ]
   [ "$output" == 'git-hooks ci not sourced' ]
 }
