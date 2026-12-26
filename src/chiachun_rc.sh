@@ -10,15 +10,15 @@ EOF
 }
 
 run_zen_quotes() {
-  local repo_path="$HOME/repo/helper-codes"
+  local repo_path="$HOME/repo/dev-utils"
 
   uv run --project "$repo_path" "$repo_path/src/zen_quotes/main.py"
 }
 
 source_bash_alias() {
-  if [[ -f "$HOME/repo/helper-codes/src/bash_alias.sh" ]]; then
+  if [[ -f "$HOME/repo/dev-utils/src/bash_alias.sh" ]]; then
     # shellcheck source=/dev/null
-    source "$HOME/repo/helper-codes/src/bash_alias.sh"
+    source "$HOME/repo/dev-utils/src/bash_alias.sh"
 
     echo 'Sourced bash_alias'
   else
@@ -39,9 +39,9 @@ source_bash_completion() {
 }
 
 source_bash_function() {
-  if [[ -f "$HOME/repo/helper-codes/src/bash_function.sh" ]]; then
+  if [[ -f "$HOME/repo/dev-utils/src/bash_function.sh" ]]; then
     # shellcheck source=/dev/null
-    source "$HOME/repo/helper-codes/src/bash_function.sh"
+    source "$HOME/repo/dev-utils/src/bash_function.sh"
 
     echo 'Sourced bash_function'
   else
