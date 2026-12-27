@@ -61,8 +61,9 @@ source_git_hooks_ci() {
 }
 
 update_path() {
-  if command -v brew >/dev/null 2>&1; then # Check if Homebrew installed
-    PATH="$PATH:$(brew --prefix python)/libexec/bin"
+  local python_prefix
+  if python_prefix=$(brew --prefix python 2>/dev/null); then
+    PATH="$PATH:$python_prefix/libexec/bin"
   fi
   export PATH
 }
