@@ -58,6 +58,8 @@ def request_quotes(quote_mode: QuoteMode) -> list[Quote]:
             Invalid JSON content in response.
         KeyError:
             Key missing in JSON content.
+        ValueError:
+            Empty quote list in response.
     """
     get_url = f"https://zenquotes.io/api/{quote_mode.value}"
 
@@ -90,6 +92,10 @@ def request_quotes(quote_mode: QuoteMode) -> list[Quote]:
         logger.warning("Key missing in JSON content: %s", get_url)
         raise
 
+    if not quotes:
+        logger.warning("Empty quote list in response: %s", get_url)
+        raise ValueError(f"Empty quote list in response: {get_url}")
+
     return quotes
 
 
@@ -118,6 +124,7 @@ class QuotesManager:
                 requests.HTTPError,
                 requests.exceptions.JSONDecodeError,
                 KeyError,
+                ValueError,
             ):
                 pass
             else:
@@ -134,7 +141,7 @@ class QuotesManager:
 
     def _print(self) -> None:
         """Print TODAY quote and 1 random quote from QUOTES."""
-        if self.quotes:
+        if self.quotes and self.quotes.today and self.quotes.quotes:
             print("TODAY:")
             print(self.quotes.today[0])
             print()

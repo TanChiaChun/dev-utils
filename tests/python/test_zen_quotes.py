@@ -225,6 +225,19 @@ class TestQuotesManagerRun:
         assert quotes_manager.quotes is None
         mock_quotes_write.assert_not_called()
 
+    def test_empty_quotes(
+        self,
+        capsys: pytest.CaptureFixture[str],
+        quotes_manager: zen_quotes.main.QuotesManager,
+    ) -> None:
+        quotes_manager.quotes = zen_quotes.main.Quotes(
+            last_update=date.today(), today=[], quotes=[]
+        )
+
+        quotes_manager.run()
+
+        assert capsys.readouterr().out == ""
+
 
 class TestQuotesStorageRead:
     def test_pass(
@@ -446,6 +459,36 @@ class TestRequestQuotes:
                 (
                     "Timeout when requesting Zen Quotes: "
                     "https://zenquotes.io/api/quotes"
+                ),
+            )
+        ]
+
+    def test_quote_empty(
+        self,
+        caplog: pytest.LogCaptureFixture,
+        monkeypatch: pytest.MonkeyPatch,
+        mocker: MockerFixture,
+    ) -> None:
+        mock_response = mocker.Mock()
+        mock_response.json = mocker.Mock(return_value=[])
+        monkeypatch.setattr(requests, "get", lambda *a, **k: mock_response)
+
+        with pytest.raises(
+            ValueError,
+            match=(
+                "Empty quote list in response: "
+                "https://zenquotes.io/api/today"
+            ),
+        ):
+            zen_quotes.main.request_quotes(zen_quotes.main.QuoteMode.TODAY)
+
+        assert caplog.record_tuples == [
+            (
+                "zen_quotes.main",
+                logging.WARNING,
+                (
+                    "Empty quote list in response: "
+                    "https://zenquotes.io/api/today"
                 ),
             )
         ]
