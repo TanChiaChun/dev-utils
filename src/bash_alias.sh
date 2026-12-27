@@ -2,11 +2,11 @@
 
 set_alias() {
   alias blackw=run_ci_python_black_write
-  alias eslw=run_ci_vue_eslint_write
+  alias eslintw=run_ci_vue_eslint_write
   alias isortw=run_ci_python_isort_write
   alias markdownw=run_ci_markdown_write
   alias mdc=run_ci_markdown
-  alias prettyw=run_ci_vue_prettier_write
+  alias prettierw=run_ci_vue_prettier_write
   alias py=python
   alias pyc=run_ci_python
   alias pycov=run_ci_python_pytest_coverage
