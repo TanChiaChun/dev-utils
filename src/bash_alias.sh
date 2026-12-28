@@ -3,6 +3,7 @@
 set_alias() {
   alias blackw=run_ci_python_black_write
   alias eslintw=run_ci_vue_eslint_write
+  alias gclean=git_clean
   alias gsc=git_staged_copy
   alias isortw=run_ci_python_isort_write
   alias markdownw=run_ci_markdown_write

@@ -15,6 +15,10 @@ git_commit_no_verify() {
   git commit -m "$commit_message" --no-verify
 }
 
+git_clean() {
+  git clean -d --interactive -x
+}
+
 git_staged_copy() {
   git diff --cached | copy_to_clipboard
 }
